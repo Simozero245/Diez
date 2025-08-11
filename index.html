@@ -144,38 +144,45 @@
 
         /* Hero Section */
         .hero {
-            background: linear-gradient(135deg, #48bb78 0%, #38a169 50%, #2f855a 100%);
+            background: linear-gradient(135deg, #059669 0%, #10b981 50%, #047857 100%);
             color: white;
-            padding: 80px 0;
+            padding: 64px 16px;
             text-align: center;
         }
 
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
         .hero-badge {
-            background: rgba(236, 72, 153, 0.9);
+            background: #ec4899;
             color: white;
-            padding: 8px 20px;
-            border-radius: 25px;
-            display: inline-block;
-            font-size: 14px;
+            padding: 8px 24px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             font-weight: 600;
-            margin-bottom: 30px;
+            font-size: 14px;
+            margin-bottom: 32px;
         }
 
         .hero h1 {
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            font-weight: 800;
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: bold;
+            margin-bottom: 24px;
             line-height: 1.2;
-            margin-bottom: 20px;
         }
 
         .hero .highlight {
-            color: #ffd700;
+            color: #fde047;
         }
 
         .hero-subtitle {
-            font-size: 1.3rem;
-            margin-bottom: 40px;
-            opacity: 0.9;
+            font-size: 20px;
+            color: #bbf7d0;
+            margin-bottom: 48px;
         }
 
         /* Email Form */
@@ -421,6 +428,48 @@
             margin: 0 auto;
         }
 
+        /* Sticky CTA Button Styles */
+        .sticky-cta {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: #059669;
+            color: white;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(5, 150, 105, 0.3);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .sticky-cta:hover {
+            background: #047857;
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(5, 150, 105, 0.4);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Mobile Responsive Sticky Button */
+        @media (max-width: 768px) {
+            .sticky-cta {
+                bottom: 15px;
+                right: 15px;
+                left: 15px;
+                padding: 14px 20px;
+                font-size: 14px;
+                text-align: center;
+            }
+        }
+
         /* Footer */
         .footer {
             background: #1a202c;
@@ -596,16 +645,18 @@
 
     <!-- Hero Section -->
     <section class="hero">
-        <div class="container">
+        <div class="hero-content">
             <div class="hero-badge">
-                ⭐ Boost your Productivity with 14 Tools and Checklists ⭐
+                <span>⭐</span>
+                <span>Boost your Productivity with 14 Tools and Checklists</span>
+                <span>⭐</span>
             </div>
-
+            
             <h1>
                 Implement These <span class="highlight">Productivity Checklists and Tools</span> 
                 to Dominate Your Tasks & Projects in 2024.
             </h1>
-
+            
             <p class="hero-subtitle">...without overworking or burning out</p>
 
             <!-- Email Capture Form -->
@@ -782,6 +833,11 @@
         </div>
     </section>
 
+    <!-- Sticky CTA Button -->
+    <button class="sticky-cta" onclick="handleStickyCtaClick()">
+        Get Your Productivity Toolkit Now!
+    </button>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
@@ -832,5 +888,14 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        // Sticky CTA Button Functionality
+        function handleStickyCtaClick() {
+            // You can customize this action - redirect to purchase page, show modal, etc.
+            alert('Ready to boost your productivity? Contact us to get started!');
+            // Example: window.location.href = 'https://your-purchase-page.com';
+        }
+    </script>
 </body>
 </html>
